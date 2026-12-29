@@ -9,6 +9,7 @@ import postgres from "postgres"
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { readingMinutes } from "./reading-time.js"
 
 const app = new Hono()
 const sql = process.env.POSTGRES_URL ? postgres(process.env.POSTGRES_URL) : null
@@ -61,7 +62,7 @@ app.get("/posts/:slug", async (c) => {
   const translations = post.translationKey
     ? await sql`select lang, slug from posts where translation_key = ${post.translationKey} and slug <> ${post.slug} and status = 'published' and published_at <= now()`
     : []
-  return c.json({ ...post, translations, minutes: Math.max(1, Math.ceil(post.body.length / 500)) })
+  return c.json({ ...post, translations, minutes: readingMinutes(post.body) })
 })
 app.get("/projects", async (c) => c.json(sql ? await sql`select slug, title, description, content, cover_url as "coverUrl", tags, url from projects where status = 'published' order by created_at desc` : []))
 app.get("/projects/:slug", async (c) => {
