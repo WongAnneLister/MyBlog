@@ -19,6 +19,7 @@ services:
   api:
     build:
       context: .
+      network: host
       dockerfile: apps/api/Dockerfile
     container_name: blog_api
     restart: unless-stopped
@@ -38,6 +39,7 @@ services:
   web:
     build:
       context: .
+      network: host
       dockerfile: apps/web/Dockerfile
       args:
         NEXT_PUBLIC_API_URL: /api
