@@ -6,7 +6,7 @@ ARG NEXT_PUBLIC_SITE_URL=https://blog.michikatsu.top
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 COPY package*.json ./
 COPY apps/web/package.json apps/web/package.json
-RUN npm install
+RUN npm install --replace-registry-host=always
 COPY apps/web apps/web
 RUN npm run build -w @paperlane/web
 FROM node:22-alpine

@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 COPY apps/api/package.json apps/api/package.json
 COPY packages/content/package.json packages/content/package.json
-RUN npm install
+RUN npm install --replace-registry-host=always
 COPY apps/api apps/api
 COPY packages/content packages/content
 RUN npm run build -w @paperlane/content && npm run build -w @paperlane/api
