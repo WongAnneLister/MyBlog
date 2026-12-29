@@ -14,6 +14,8 @@ body {
 }
 
 body {
+  /* 用 clip 而不是 hidden：hidden 会让 body 变成滚动容器，position: sticky 随之失效。 */
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-serif);

@@ -1,6 +1,7 @@
 import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeHighlight from "rehype-highlight"
+import rehypeSlug from "rehype-slug"
 import { YouTubeEmbed } from "./youtube-embed"
 import { parseYouTube } from "../lib/youtube"
 
@@ -64,5 +65,5 @@ const components: Components = {
 }
 
 export function Markdown({ content }: { content: string }) {
-  return <div className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm, remarkYouTubeIframe]} rehypePlugins={[rehypeHighlight]} components={components}>{content}</ReactMarkdown></div>
+  return <div className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm, remarkYouTubeIframe]} rehypePlugins={[rehypeSlug, rehypeHighlight]} components={components}>{content}</ReactMarkdown></div>
 }

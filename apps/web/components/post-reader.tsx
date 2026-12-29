@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Markdown } from "./markdown"
+import { PostToc } from "./post-toc"
 import { formatDate, readingTime } from "../lib/format"
 import { stripLeadingTitle } from "../lib/text"
 import type { PostLang } from "../lib/site-data"
@@ -40,6 +41,7 @@ export function PostReader({ post, newer = null, older = null }: { post: Post; n
 
       <div lang={htmlLang[lang]}>
         <Markdown content={body} />
+        <PostToc key={post.slug} />
       </div>
 
       {(newer || older) && (

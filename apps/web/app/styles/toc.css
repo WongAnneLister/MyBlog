@@ -1,0 +1,57 @@
+/* 文章章节目录：绝对定位在正文右侧，内层吸顶，随文章结束而停住，不会压到页脚。 */
+.toc { display: none }
+
+@media (min-width: 900px) {
+  .article { position: relative }
+
+  .toc {
+    display: block;
+    position: absolute;
+    top: 64px;
+    bottom: 96px;
+    left: calc(100% + 40px);
+  }
+  .toc-inner { position: sticky; top: 72px }
+
+  .toc-rail { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 24px; padding: 8px 0 }
+  .toc-rail span { width: 18px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 45%, transparent); transition: background .18s }
+  .toc-rail span:not([data-level="0"]) { width: 10px }
+  .toc-rail span[data-active="true"] { background: var(--accent) }
+
+  .toc-list {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 260px;
+    max-height: calc(100vh - 144px);
+    margin: 0;
+    padding: 12px 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 28px rgb(0 0 0 / .1);
+    font-size: 14px;
+    line-height: 1.45;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s, visibility .18s;
+  }
+  .toc-inner:is(:hover, :focus-within) .toc-list { opacity: 1; visibility: visible }
+
+  .toc-list li[data-level="1"] { padding-left: 14px }
+  .toc-list li[data-level="2"] { padding-left: 28px }
+  .toc-list a { display: block; padding: 5px 0; color: var(--muted); overflow-wrap: anywhere }
+  .toc-list a:hover,
+  .toc-list a[aria-current="true"] { color: var(--accent) }
+
+  .article .markdown :is(h1, h2, h3) { scroll-margin-top: 32px }
+}
+
+@media (min-width: 1240px) {
+  .toc { width: min(260px, calc(50vw - var(--prose-width) / 2 - 64px)) }
+  .toc-rail { display: none }
+  .toc-list { position: relative; width: 100%; opacity: 1; visibility: visible; box-shadow: none }
+}
