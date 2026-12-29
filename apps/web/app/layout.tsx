@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
+import "katex/dist/katex.min.css"
 import "./styles/tokens.css"
 import "./styles/base.css"
 import "./styles/layout.css"

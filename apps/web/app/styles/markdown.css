@@ -99,6 +99,9 @@
 .markdown th { background: var(--chip); font-weight: 600 }
 .markdown input { margin-right: 7px }
 
+/* 公式过宽时自身横向滚动，不撑破手机屏幕。 */
+.markdown .katex-display { margin: 1.6em 0; padding: 4px 0; overflow: auto hidden }
+
 /* 代码高亮：两套主题按 [data-theme] 分开，后台（.admin）跟随深色。 */
 [data-theme="light"] .markdown .hljs-comment,
 [data-theme="light"] .markdown .hljs-quote { color: #6a737d }

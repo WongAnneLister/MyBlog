@@ -1,6 +1,8 @@
 import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
+import remarkMath from "remark-math"
 import rehypeHighlight from "rehype-highlight"
+import rehypeKatex from "rehype-katex"
 import rehypeSlug from "rehype-slug"
 import { YouTubeEmbed } from "./youtube-embed"
 import { parseYouTube } from "../lib/youtube"
@@ -40,7 +42,8 @@ function youTubeFromIframe(html: string) {
  */
 function remarkYouTubeIframe() {
   const walk = (node: MdastNode, inParagraph: boolean) => {
-    node.children = node.children?.map((child) => {
+    if (!node.children) return
+    node.children = node.children.map((child) => {
       if (child.type === "html" && child.value) {
         const video = youTubeFromIframe(child.value)
         if (video) {
@@ -55,6 +58,9 @@ function remarkYouTubeIframe() {
   return (tree: MdastNode) => walk(tree, false)
 }
 
+/** 只认 $$…$$：正文里常写 $10 这样的金额，单个 $ 不能当公式。 */
+const mathOptions = { singleDollarTextMath: false }
+
 const components: Components = {
   // 单独成行的 YouTube 链接渲染成视频；写在句子里的仍是普通链接。
   p({ node, children, ...props }) {
@@ -65,5 +71,5 @@ const components: Components = {
 }
 
 export function Markdown({ content }: { content: string }) {
-  return <div className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm, remarkYouTubeIframe]} rehypePlugins={[rehypeSlug, rehypeHighlight]} components={components}>{content}</ReactMarkdown></div>
+  return <div className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm, [remarkMath, mathOptions], remarkYouTubeIframe]} rehypePlugins={[rehypeSlug, rehypeKatex, rehypeHighlight]} components={components}>{content}</ReactMarkdown></div>
 }
